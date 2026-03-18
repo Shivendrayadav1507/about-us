@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Tech Creation</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #F5C842;
+    --gold-dim: rgba(245,200,66,0.12);
+    --gold-border: rgba(245,200,66,0.25);
+    --bg: #080C14;
+    --bg2: #0D1220;
+    --bg3: #111827;
+    --text: #E8EDF5;
+    --muted: #6B7A99;
+    --card: #0F1624;
+    --border: rgba(255,255,255,0.06);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Background grid ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,200,66,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,200,66,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(8,12,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 2s ease-in-out infinite; }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.active { color: var(--gold); }
+  .nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    border-radius: 1px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 48px 60px;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,200,66,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute;
+    bottom: -150px; left: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(99,155,255,0.05) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .tag-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); animation: pulse 1.5s ease-in-out infinite; }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 88px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 4px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-name span { color: var(--gold); }
+
+  .hero-role {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-bio {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #8A96B0;
+    max-width: 460px;
+    margin-bottom: 36px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #080C14;
+  }
+  .btn-primary:hover { background: #e8bc30; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,200,66,0.25); }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  /* ── PORTRAIT CARD ── */
+  .portrait-wrap {
+    position: relative;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .portrait-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .portrait-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .portrait-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .portrait-icon {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--gold-dim);
+    border: 2px dashed var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+  }
+
+  .portrait-note {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  .portrait-badge {
+    position: absolute;
+    bottom: 20px; left: 20px;
+    background: rgba(8,12,20,0.9);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .badge-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .badge-title { font-size: 11px; color: var(--gold); margin-top: 2px; font-family: 'DM Mono', monospace; }
+
+  .portrait-corner {
+    position: absolute;
+    top: -10px; right: -10px;
+    width: 60px; height: 60px;
+    border-top: 2px solid var(--gold);
+    border-right: 2px solid var(--gold);
+    border-radius: 0 12px 0 0;
+    opacity: 0.5;
+  }
+  .portrait-corner2 {
+    position: absolute;
+    bottom: -10px; left: -10px;
+    width: 60px; height: 60px;
+    border-bottom: 2px solid var(--gold);
+    border-left: 2px solid var(--gold);
+    border-radius: 0 0 0 12px;
+    opacity: 0.5;
+  }
+
+  /* ── STATS ── */
+  .stats-bar {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    padding: 0 48px;
+  }
+
+  .stats-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--card);
+  }
+
+  .stat {
+    padding: 32px 28px;
+    border-right: 1px solid var(--border);
+    position: relative;
+    transition: background 0.3s;
+  }
+  .stat:last-child { border-right: none; }
+  .stat:hover { background: rgba(245,200,66,0.03); }
+  .stat::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .stat:hover::before { transform: scaleX(1); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 44px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── SKILLS ── */
+  .section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    padding: 0 48px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .section-title span { color: var(--gold); }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+  .skill-card:hover { border-color: var(--gold-border); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.3); }
+  .skill-card:hover::after { transform: scaleX(1); }
+
+  .skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .skill-icon {
+    width: 44px; height: 44px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold-border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+  .skill-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--gold);
+  }
+  .skill-name { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .skill-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
+  .skill-bar { height: 3px; background: rgba(255,255,255,0.06); border-radius: 2px; }
+  .skill-fill { height: 3px; background: linear-gradient(90deg, var(--gold), rgba(245,200,66,0.4)); border-radius: 2px; transition: width 1s ease; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    padding: 0 48px;
+  }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), rgba(245,200,66,0.1));
+  }
+  .contact-bg {
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245,200,66,0.05) 0%, transparent 70%);
+  }
+
+  .contact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .contact-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .contact-sub { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    min-width: 200px;
+  }
+  .social-link:hover { border-color: var(--gold-border); background: var(--gold-dim); color: var(--gold); transform: translateX(-4px); }
+  .social-icon { font-size: 16px; width: 24px; text-align: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+    padding: 24px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 3px; color: var(--gold); }
+  .footer-copy { font-size: 12px; color: var(--muted); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.5; transform: scale(0.85); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 40px; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .portrait-wrap { order: -1; max-width: 280px; margin: 0 auto; }
+    .stats-bar, .section, .contact-section { padding: 0 20px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .contact-card { grid-template-columns: 1fr; }
+    footer { padding: 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    TECH CREATION
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#" class="active">About Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="tag"><div class="tag-dot"></div> ABOUT US</div>
+      <h1 class="hero-name">SHIVENDRA<br><span>SINGH</span><br>YADAV</h1>
+      <p class="hero-role">Tech Creator &amp; Innovator</p>
+      <p class="hero-bio">
+        Passionate about technology and creative problem-solving. Building digital experiences that blend technical precision with thoughtful design — one project at a time.
+      </p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">✉ Get In Touch</a>
+        <a href="#skills" class="btn btn-outline">↓ See My Skills</a>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <div class="portrait-corner"></div>
+      <div class="portrait-corner2"></div>
+      <div class="portrait-card">
+        <div class="portrait-placeholder">
+          <div class="portrait-icon">👤</div>
+          <div class="portrait-note">⬆ Replace with your photo</div>
+          <p style="font-size:11px; color: var(--muted); max-width:180px;">Upload your image here in Google Sites</p>
+        </div>
+        <div class="portrait-badge">
+          <div class="badge-name">Shivendra Singh Yadav</div>
+          <div class="badge-title">// TECH CREATOR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar fade-in">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Technologies</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Passion</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="section fade-in" id="skills">
+  <div class="section-header">
+    <h2 class="section-title">MY <span>SKILLS</span></h2>
+    <div class="section-line"></div>
+    <span class="section-num">01</span>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-top">
+        <div class="skill-icon">💻</div>
+        <div class="skill-pct">85%</div>
+      </div>
+      <div class="skill-name">Web Development</div>
+      <div class="skill-desc">Building modern websites and web applications with clean, efficient code.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-pct">78%</div>
+      </div>
+      <div class="skill-name">UI/UX Design</div>
+      <div class="skill-desc">Crafting beautiful, intuitive interfaces that users love to interact with.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top">
+        <div class="skill-icon">📱</div>
+        <div class="skill-pct">70%</div>
+      </div>
+      <div class="skill-name">App Development</div>
+      <div class="skill-desc">Creating cross-platform mobile applications for Android and iOS.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top">
+        <div class="skill-icon">🛠️</div>
+        <div class="skill-pct">80%</div>
+      </div>
+      <div class="skill-name">Problem Solving</div>
+      <div class="skill-desc">Breaking down complex technical challenges into elegant solutions.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-pct">72%</div>
+      </div>
+      <div class="skill-name">Backend / APIs</div>
+      <div class="skill-desc">Building robust server-side logic and RESTful APIs for web services.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:72%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-top">
+        <div class="skill-icon">🚀</div>
+        <div class="skill-pct">90%</div>
+      </div>
+      <div class="skill-name">Innovation</div>
+      <div class="skill-desc">Constantly learning new tech and turning fresh ideas into working products.</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section fade-in" id="contact">
+  <div class="section-header">
+    <h2 class="section-title">GET IN <span>TOUCH</span></h2>
+    <div class="section-line"></div>
+    <span class="section-num">02</span>
+  </div>
+  <div class="contact-card">
+    <div class="contact-bg"></div>
+    <div>
+      <div class="contact-label">// LET'S CONNECT</div>
+      <div class="contact-title">WORK WITH ME</div>
+      <p class="contact-sub">Have a project in mind or just want to say hello?<br>Feel free to reach out — I'm always open to new ideas and collaborations.</p>
+    </div>
+    <div class="social-links">
+      <a href="mailto:shivendra@example.com" class="social-link">
+        <span class="social-icon">✉</span> shivendra@example.com
+      </a>
+      <a href="#" class="social-link">
+        <span class="social-icon">🔗</span> LinkedIn Profile
+      </a>
+      <a href="#" class="social-link">
+        <span class="social-icon">🐙</span> GitHub Profile
+      </a>
+      <a href="#" class="social-link">
+        <span class="social-icon">📸</span> Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">⚡ TECH CREATION</div>
+  <div class="footer-copy">© 2025 Shivendra Singh Yadav · All rights reserved</div>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
